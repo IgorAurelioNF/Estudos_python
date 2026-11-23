@@ -1,0 +1,42 @@
+Um programador queria exibir todos os caracteres de uma string, exceto os espaços.
+Ele escreveu:
+
+
+texto = 'Estudando Python'
+contador = 0
+
+while contador < len(texto):
+    if texto[contador] == ' ':
+        continue
+
+    print(texto[contador])
+    contador += 1
+
+print('Finalizado!')
+
+
+CORREÇÃO(while): 
+texto = 'Estudando Python'
+contador = 0
+
+while contador < len(texto):
+    if texto[contador] == ' ':
+        contador +=1
+        continue
+
+    print(texto[contador])
+    contador += 1
+
+print('Finalizado!')
+
+(FOR):
+texto = 'Estudando Python'
+
+for letra in texto:
+    if letra == ' ':
+        continue
+    else:
+        print(letra)
+
+Explique: No for a própria condição do for já é estabelecida uma variável contadora que vai percorrer a string
+também percorrendo a string de forma exata do tamanho dela.

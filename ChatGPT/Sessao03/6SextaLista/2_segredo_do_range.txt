@@ -1,0 +1,30 @@
+Observe os três laços:
+
+for numero in range(2, 12, 3):
+    print(numero)
+
+print('---')
+
+for numero in range(8, 0, -2):
+    print(numero)
+
+print('---')
+
+for numero in range(5):
+    print(numero)
+
+Responda:
+1. Qual é a saída completa?
+    1º Sai do 2 pulando 3 casas até o 11.
+    2º Sai do 8 pulando menos 2 casas até o 2.
+    3º Sai do 0 pulando 1 casa até o 4.
+
+2. Por que o número 12 não aparece no primeiro laço?
+    Porque o for conta até o penúltimo número informado.
+
+3. O que acontece quando o passo do range() é negativo?
+    Ele confere de atrás para a frente.
+
+4. Por que o último range() funciona com apenas um argumento?
+    Porque quando informa um número só, no caso o '5', por debaixo dos panos é (0:5:1)
+    o número já sabe que começa da casa 0 e 1 faz um passo

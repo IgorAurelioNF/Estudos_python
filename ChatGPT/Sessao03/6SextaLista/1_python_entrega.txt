@@ -1,0 +1,31 @@
+Sem executar, determine a saída exata de cada print():
+
+a = 0
+b = 'Python'
+c = None
+
+print(a or b)
+print(b and 15)
+print(not b)
+print('' in b)
+print(c is None)
+print(bool('0'))
+print(10 // 3)
+
+Depois, explique com suas palavras por que and e or nem sempre retornam True ou False e qual é a diferença entre == e is.
+
+RESPOSTA: 
+
+print(a or b) -> 'Python'. Porque o '0' é um falsy, imprimindo o outro valor.
+print(b and 15) -> 15. Pois é o último a ser feita a inspecção.
+print(not b) -> False. Porque foi feita a inverção do valor lógico dele.
+print('' in b) -> True. Pois no python mesmo uma str estando vazia, ela ainda conta como True quando se questiona (in) com outra str.
+print(c is none) -> True. Pois os valores são iguais, não havendo diferença.
+print(bool('0')) -> True. A str '0' apresenta caracteres entre as aspas da str, tendo um valor True
+print(10//3) -> 3. Porque faz uma divisão inteira.
+
+EXPLICAÇÃO:
+
+and e or: Depende se os valores estão relacionados apenas as variáveis, quando apresenta um valor sem ser variável, vai ser mostrado o valor como o print(b and 15)
+
+== e is: O '==' é para saber se os valores são iguais e o 'is' verifica a identidade do objeto.
