@@ -97,7 +97,7 @@ while True:
             else:
                 valor_estacionamento = ((qtd_hora_int-1)*5) + 8.00
             
-            print(f'Permanência {qtd_hora_int}: R${valor_estacionamento}')
+            print(f'Permanência {qtd_hora_int}: R${valor_estacionamento:.2f}')
             placa_carro = ''
             vaga_ocupada = False
             carros_atendidos += 1
@@ -128,7 +128,7 @@ while True:
             continue
         valor_medio = faturamento / carros_atendidos
         print(f'Carros atendidos: {carros_atendidos}')
-        print(f'Faturamento Total: R${faturamento}')
+        print(f'Faturamento Total: R${faturamento:.2f}')
         print(f'Valor médio: {valor_medio}')
         print(LINE_MENU)
         input('Digite qualquer coisa para sair...')
@@ -136,7 +136,7 @@ while True:
         continue
     if escolha_int == 5:
         print(CLOSE)
-        print(f'Faturamento Total: R${faturamento}')
+        print(f'Faturamento Total: R${faturamento:.2f}')
 
         if vaga_ocupada:
             print('AVISO. Tem carro na vaga.')
