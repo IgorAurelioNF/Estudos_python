@@ -1,0 +1,22 @@
+Sem executar, determine a saída exata dos três print().
+
+lista_a = [10, 20, 30]
+lista_b = lista_a
+lista_c = lista_a.copy()
+
+lista_b.append(40)
+lista_c[0] = 99
+
+print(lista_a)
+print(lista_b)
+print(lista_c)
+
+RESPOSTA:
+
+print(lista_a) -> [10, 20, 30, 40]
+print(lista_b) -> [10, 20, 30, 40]
+print(lista_c) -> [99, 20, 30]
+
+Explique por que modificar lista_b também pode modificar lista_a, enquanto lista_c se comporta de maneira diferente.
+
+RESPOSTA: A lista_b pode modificar a lista_a, pois estão alocadas no mesmo espaço de memória. Equanto a lista_c usou o método .copy() para copiar a lista_a, reservando um espaço na memória prórpio.
