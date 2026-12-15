@@ -1,0 +1,52 @@
+02 — Encontre os erros na função
+Um programador criou uma função para remover elementos de uma lista.
+
+def remover_item(lista, indice):
+    try:
+        indice = int(indice)
+    except:#Sem o ValueError#
+        print('Índice inválido!')
+
+    if 0 <= indice <= len(lista): #Uso do <= no tamanho da lista
+        lista.pop(indice)
+        return True
+
+    return False
+
+
+nomes = ['Ana', 'Bruno', 'Carlos']
+
+remover_item(nomes, '3')
+print(nomes)
+
+Sua missão:
+1. Identificar três problemas na função.
+2. Reescrever a função corrigindo esses problemas.
+3. Garantir que ela retorne False quando não for possível remover um elemento.
+4. Fazer com que o programa nunca tente remover um índice inexistente.
+Regra: mantenha o uso de try/except, parâmetros e return.
+
+1.  o except não tá recebendo um ValueError para identificar um erro. O if com o <= aceita número até o tamanho de um índice acima, podendo
+    gerar erro (IndexError). E não interromper a execução depois de capturar uma entrada inválida.
+2.
+def remover_item(lista, indice):
+    try:
+        indice = int(indice)
+    except ValueError:
+        print('Índice inválido!')
+        returne False
+
+    if 0 <= indice < len(lista):
+        return False
+    lista.pop(indice)
+    return False, indice
+
+
+nomes = ['Ana', 'Bruno', 'Carlos']
+
+remover_item(nomes, '3')
+print(nomes)
+
+3. Pronto
+
+4. Feito

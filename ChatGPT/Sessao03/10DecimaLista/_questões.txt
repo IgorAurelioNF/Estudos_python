@@ -1,0 +1,126 @@
+01 — Cópias, índices e mutabilidade
+Observe:
+
+lista_a = [5, 10, 15, 20]
+lista_b = lista_a.copy()
+lista_c = lista_a
+
+lista_a.pop(1)
+lista_b.append(30)
+lista_c[0] = 100
+
+print(lista_a)
+print(lista_b)
+print(lista_c)
+
+Sem executar, informe a saída dos três print().
+
+Depois, explique por que lista_c acompanha as modificações de lista_a, mas lista_b não.
+
+
+
+02 — Encontre os erros na função
+Um programador criou uma função para remover elementos de uma lista.
+
+def remover_item(lista, indice):
+    try:
+        indice = int(indice)
+    except:
+        print('Índice inválido!')
+
+    if 0 <= indice <= len(lista):
+        lista.pop(indice)
+        return True
+
+    return False
+
+
+nomes = ['Ana', 'Bruno', 'Carlos']
+
+remover_item(nomes, '3')
+print(nomes)
+
+Sua missão:
+1. Identificar três problemas na função.
+2. Reescrever a função corrigindo esses problemas.
+3. Garantir que ela retorne False quando não for possível remover um elemento.
+4. Fazer com que o programa nunca tente remover um índice inexistente.
+Regra: mantenha o uso de try/except, parâmetros e return.
+
+
+03 — Validador reutilizável de índices
+Crie uma função chamada validar_indice().
+
+Ela deve receber dois argumentos: uma lista e o índice digitado pelo usuário (como string).
+
+Seu objetivo é verificar se o índice pode ser utilizado para acessar algum elemento da lista.
+
+Quando for válido, a função deverá retornar True e o índice convertido para inteiro. Caso contrário, deverá retornar False e None.
+
+Considere:
+produtos = ['Arroz', 'Feijão', 'Macarrão']
+
+Entrada	Retorno esperado
+'0' ----- (True, 0)
+'2'	----- (True, 2)
+'3'	----- (False, None)
+'-1' ---- (False, None)
+'abc' --- (False, None)
+'' ------ (False, None)
+
+Regras: a função não deve usar input(), não deve modificar a lista e deve funcionar com qualquer lista recebida como argumento.
+
+Esta questão foi pensada especialmente para reforçar a reutilização de funções que você começou a implementar na aula 54.
+
+04 — Analisador de números
+Desenvolva um programa que comece com a lista: numeros = [12, 7, 20, 3, 15, 8, 24]
+Crie funções que permitam:
+1. Contar quantos números são pares e quantos são ímpares.
+2. Calcular a soma de todos os elementos.
+3. Identificar o maior número da lista utilizando repetição e comparações.
+4. Criar uma cópia da lista original e remover dela todos os números menores que 10, sem modificar a original.
+
+FORMATO ESPERADO
+
+Lista original: [...]
+Pares: ...
+Ímpares: ...
+Soma: ...
+Maior número: ...
+Lista filtrada: [...]
+
+Regras: utilize for, acumuladores, condicionais e .copy(). Não use sum(), max() nem min().
+
+
+
+
+
+
+05 — Desafio final: Sistema de fila de atendimento
+Desenvolva um sistema de fila para uma pequena empresa.
+
+O programa deverá permitir cadastrar pessoas, atender a próxima da fila e consultar as pessoas que ainda aguardam.
+MENU DO SISTEMA
+
+========== FILA ==========
+[1] Adicionar pessoa
+[2] Atender próxima pessoa
+[3] Consultar fila
+[4] Consultar estatísticas
+[5] Encerrar
+==========================
+Funcionamento:
+
+Na opção 1, solicite o nome da pessoa e adicione-o ao final da fila. Não permita nomes vazios ou compostos somente por espaços.
+
+Na opção 2, retire e apresente a primeira pessoa da fila. Se não houver ninguém aguardando, mostre uma mensagem sem provocar erros.
+
+Na opção 3, exiba os nomes e suas posições na fila, começando pela posição 1, mesmo que os índices internos da lista comecem em zero.
+
+Na opção 4, apresente quantas pessoas já foram atendidas e quantas ainda estão aguardando.
+
+Na opção 5, encerre o programa mostrando a quantidade total de pessoas atendidas.
+
+Requisitos técnicos: utilize listas, append(), pop(), while, for, enumerate(), if/elif/else, f-strings e pelo menos duas funções próprias.
+
+Não utilize classes, dicionários ou bibliotecas externas.

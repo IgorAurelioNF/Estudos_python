@@ -1,0 +1,26 @@
+01 — Cópias, índices e mutabilidade
+Observe:
+
+lista_a = [5, 10, 15, 20]
+lista_b = lista_a.copy()
+lista_c = lista_a
+
+lista_a.pop(1) -> tirou o 10
+lista_b.append(30) -> adicionou o 30 no final
+lista_c[0] = 100 -> substituiu o 5 por 100
+
+print(lista_a)
+print(lista_b)
+print(lista_c)
+
+Sem executar, informe a saída dos três print().
+
+Depois, explique por que lista_c acompanha as modificações de lista_a, mas lista_b não.
+
+RESPOSTA: 
+print(lista_a) -> [100, 15, 20]
+print(lista_b) -> [5, 10, 15, 20, 30]
+print(lista_c) -> [100, 15, 20]
+
+EXPLICAÇÃO:
+o lista_b copiou a lista_a e armazenou em outra memória, já o lista_a e lista_c estão alocados a mesma memória, pois a lista é mutável
