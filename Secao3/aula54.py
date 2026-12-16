@@ -57,8 +57,11 @@ def lista_vazia(lista):
         return False
     return True
 
-
-
+def view_list(lista):
+    print('-'*20)
+    for indice,itens in enumerate(lista_de_compra):
+        print(f'{indice} - {itens}'.title())
+    print('-'*20)
 
 
 
@@ -113,10 +116,8 @@ while True:
             os.system('cls')
             while True:
                 print(DELETE_PRODUCT)
-                print('-'*20)
-                for indice,itens in enumerate(lista_de_compra):
-                    print(f'{indice} - {itens}'.title())
-                print('-'*20)
+
+                view_list(lista_de_compra)
 
                 del_product = input('\nDigite um item para excluir: ').strip().upper()
 
@@ -124,6 +125,7 @@ while True:
                 if flag_del:
                     lista_de_compra.pop(numdel)
                     print('Produto removido!')
+                    view_list(lista_de_compra)
                     break
                 else:
                     continue
