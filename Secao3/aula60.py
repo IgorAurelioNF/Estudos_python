@@ -5,12 +5,14 @@ Operação ternária (condicional de uma linha)
 
 condicao = 10 == 10
 variavel = 'Verdadeiro' if condicao else 'Falso'
+
 print(variavel)
 
 
 
 digito = 9
 novo_digito = digito if digito <= 9 else 0
+
 print(novo_digito)
 
 
