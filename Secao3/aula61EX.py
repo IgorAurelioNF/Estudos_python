@@ -46,7 +46,7 @@ def validador_cpf(cpf):
             return False, None
     return True, numeros_str
 
-def algoritimo_cpf(lista_números_cpf):
+def algoritimo_cpf(lista_números_cpf):# Todo ALGORITMO ATÉ A ANTES A VALIDAÇÃO
     ultimos_digitos =[]
     for retirado in range(-2, 0, 1): #§ REIRANDO OS ÚLTIMOS DIGITOS
         ultimos_digitos.append(lista_números_cpf.pop(retirado))
@@ -67,6 +67,14 @@ def algoritimo_cpf(lista_números_cpf):
     comparacao_para_validar = multiplicado_por_10 % 11 #§ PEGANDOO RESTO DA DIVISÃO DA MULTIPLICACAO POR 11
     return ultimos_digitos, comparacao_para_validar
 
+
+
+
+
+
+
+
+
 while True: 
     cpf_user = input('Digite o CPF sem pontuação: ')
 
@@ -75,6 +83,7 @@ while True:
         continue
 
     end_2_digits, validador =algoritimo_cpf(numeros_listados)
-    print(validador)
+
+    print(f'Primeiro digito do cpf é {validador}, é válido.' if validador <= 9 else f'CPF inválido, não bate com o algorismo.')
 
 
