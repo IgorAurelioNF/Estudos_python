@@ -47,10 +47,6 @@ def validador_cpf(cpf):
     return True, numeros_str
 
 def algoritimo_cpf(lista_números_cpf):# Todo ALGORITMO ATÉ A ANTES A VALIDAÇÃO
-    ultimos_digitos =[]
-    for retirado in range(-2, 0, 1): #§ REIRANDO OS ÚLTIMOS DIGITOS
-        ultimos_digitos.append(lista_números_cpf.pop(retirado))
-    
     decrescente = 10
     lista_multiplicados = []
     for numeros in lista_números_cpf: #§ MULTIPLICANDO CADA NÚMERO
@@ -65,7 +61,8 @@ def algoritimo_cpf(lista_números_cpf):# Todo ALGORITMO ATÉ A ANTES A VALIDAÇ�
     multiplicado_por_10 = soma_numeros * 10 #§ MULTIPLICACAO DA SOMA
 
     comparacao_para_validar = multiplicado_por_10 % 11 #§ PEGANDOO RESTO DA DIVISÃO DA MULTIPLICACAO POR 11
-    return ultimos_digitos, comparacao_para_validar
+    return comparacao_para_validar
+
 
 
 
@@ -76,14 +73,21 @@ def algoritimo_cpf(lista_números_cpf):# Todo ALGORITMO ATÉ A ANTES A VALIDAÇ�
 
 
 while True: 
-    cpf_user = input('Digite o CPF sem pontuação: ')
+    cpf_user = input('Digite os 9 primeiros digitos do seu CPF, sem pontuação: ')
 
     flag_numeros, numeros_listados = validador_cpf(cpf_user) # FLAG + SEPARARAÇÃO E CONVERSÃO DOS NÚMEROS
     if not flag_numeros:
         continue
 
-    end_2_digits, validador =algoritimo_cpf(numeros_listados)
+    validador =algoritimo_cpf(numeros_listados)
 
-    print(f'Primeiro digito do cpf é {validador}, é válido.' if validador <= 9 else f'CPF inválido, não bate com o algorismo.')
+    print(f'Primeiro digito do cpf é {validador}.' if validador <= 9 else f'CPF inválido, não bate com o algorismo.')
 
+    fechar_programa = input('Deseja fechar o programa? [s]im ou [n]ao? ').strip().startswith('s')
+    if fechar_programa:
+        print('Obrigado por usar o programa!')
+        break
+    else:
+        limpar_tela()
+        continue
 
