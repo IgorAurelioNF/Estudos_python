@@ -54,3 +54,18 @@ while True:
     if validador1 and validador2:
         print(f'CPF válido: {cpf}')
         break
+
+
+#GERADOR DE 1MILHÃO DE CPF's
+# for i in range(1000000):
+#     nove_digitos = ''
+#     for i in range(9):
+#         nove_digitos += str(random.randint(0,9))
+
+#     validador1, numero_10 = algoritimo_do_1_digito(nove_digitos)
+
+#     validador2, numero_11 = algoritimo_do_2_digito(numero_10, nove_digitos)
+
+#     cpf =  f'{nove_digitos}{numero_10}{numero_11}'
+#     if validador1 and validador2:
+#         print(f'CPF válido: {cpf}')
