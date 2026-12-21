@@ -51,31 +51,42 @@ contrário disso:
 
 O segundo dígito do CPF é 0
 """
+import re
+import sys
+
 import os #§
 def limpar_tela():
     return os.system('cls')
  
-def validador_cpf(cpf):
-    numeros_str, num_int = [], 0
-    if not cpf:
+def validador_entrada(cpf): #§ CampoVazio, ExclusaoDeLetrasCaracteresEspecias, NúmerosSequanciais, FatiamentoDeString
+    if not cpf:#CampoVazio
         limpar_tela()
-        print('!ERRO! Canpo vazio.')
+        print('!ERRO! Campo vazio.')
         return False, None
 
-    for indice in cpf: #§
-        try:
-            num_int = int(indice)
-            numeros_str.append(num_int)
-        except ValueError:
-            limpar_tela()
-            print('Digite apenas números!')
-            return False, None
-    return True, numeros_str
+    cpf_enviado_user = re.sub(# Exclusao De Letras e Caracteres Especias
+            r'[^0-9]',
+            '',
+            cpf)
+
+    try:# NúmerosSequanciais?
+        entrada_sequencial = cpf_enviado_user == cpf_enviado_user[0] * len(cpf_enviado_user)
+        if entrada_sequencial:
+            print('Você enviou números sequanciais!')
+            sys.exit()
+    except IndexError:# CampoVazio
+        limpar_tela()
+        print('!ERRO! Campo vazio.')
+        return False, None
+
+    numeros_cpf = cpf_enviado_user[:9]# FatiamentoDeString
+
+    return True, numeros_cpf
 
 def algoritimo_do_1_digito(lista_números_cpf):# Todo ALGORITMO ATÉ A ANTES A VALIDAÇÃO
     decrescente, soma_numeros = 10, 0
     for numeros in lista_números_cpf: #§ MULTIPLICANDO CADA NÚMERO
-        multiplicacao = numeros * decrescente
+        multiplicacao = int(numeros) * decrescente
         soma_numeros += multiplicacao #§ SOMA DE CADA NÚMERO MULTIPLICADO
         decrescente -= 1
 
@@ -89,11 +100,11 @@ def algoritimo_do_1_digito(lista_números_cpf):# Todo ALGORITMO ATÉ A ANTES A V
         return False, 0
 
 def algoritimo_do_2_digito(primeiro_digito, numeros_cpf):
-    numeros_cpf.append(primeiro_digito)
+    numeros_cpf += str(primeiro_digito)
 
     decrescente, soma_numeros = 11, 0
-    for numeros in numeros_cpf:
-        multiplicacao = numeros * decrescente
+    for numero in numeros_cpf:
+        multiplicacao = int(numero) * decrescente
         soma_numeros += multiplicacao
         decrescente -= 1
 
@@ -114,17 +125,17 @@ def algoritimo_do_2_digito(primeiro_digito, numeros_cpf):
 
 
 while True: 
-    cpf_informado_user = input('Digite o CPF sem pontuação: ')
-    cpf_para_validar = cpf_informado_user[:9]
-    flag_numeros, numeros_listados = validador_cpf(cpf_para_validar) # FLAG + SEPARARAÇÃO E CONVERSÃO DOS NÚMEROS
-    if not flag_numeros:
+    cpf_informado_user = input('Digite o CPF sem pontuação: ').strip()#.replace('.','').replace('-','')
+
+    flag_entrada, cpf_para_validar = validador_entrada(cpf_informado_user)
+    if not flag_entrada:
         continue
 
-    validador1, decimo_num = algoritimo_do_1_digito(numeros_listados)
+    validador1, numero_10 = algoritimo_do_1_digito(cpf_para_validar)
 
-    validador2, decimo_primeiro_num = algoritimo_do_2_digito(decimo_num, numeros_listados)
+    validador2, numero_11 = algoritimo_do_2_digito(numero_10, cpf_para_validar)
 
-    cpf =  f'{cpf_para_validar}{decimo_num}{decimo_primeiro_num}'
+    cpf =  f'{cpf_para_validar}{numero_10}{numero_11}'
     if validador1 and validador2:
         print(f'CPF válido: {cpf}')
     else:
