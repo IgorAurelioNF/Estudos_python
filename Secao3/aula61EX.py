@@ -56,8 +56,7 @@ def limpar_tela():
     return os.system('cls')
  
 def validador_cpf(cpf):
-    numeros_str = []
-    num_int = 0
+    numeros_str, num_int = [], 0
     if not cpf:
         limpar_tela()
         print('!ERRO! Canpo vazio.')
@@ -82,9 +81,12 @@ def algoritimo_do_1_digito(lista_números_cpf):# Todo ALGORITMO ATÉ A ANTES A V
 
     multiplicado_por_10 = soma_numeros * 10 #§ MULTIPLICACAO DA SOMA
 
-    comparacao_para_validar = multiplicado_por_10 % 11 #§ PEGANDOO RESTO DA DIVISÃO DA MULTIPLICACAO POR 11
-    return comparacao_para_validar
+    resto_de_11 = multiplicado_por_10 % 11 #§ PEGANDOO RESTO DA DIVISÃO DA MULTIPLICACAO POR 11
 
+    if resto_de_11 <= 9:
+        return True, resto_de_11
+    else:
+        return False, 0
 
 def algoritimo_do_2_digito(primeiro_digito, numeros_cpf):
     numeros_cpf.append(primeiro_digito)
@@ -97,8 +99,11 @@ def algoritimo_do_2_digito(primeiro_digito, numeros_cpf):
 
     multiplica_por_10 = soma_numeros * 10
 
-    resto_11 = multiplica_por_10 % 11
-    return resto_11 if resto_11 <= 9 else 0
+    resto_de_11 = multiplica_por_10 % 11
+    if resto_de_11 <= 9:
+        return True, resto_de_11
+    else:
+        return False, 0
 
 
 
@@ -109,16 +114,18 @@ def algoritimo_do_2_digito(primeiro_digito, numeros_cpf):
 
 
 while True: 
-    cpf_user = input('Digite o CPF sem pontuação: ')
-    cpf = cpf_user[:9]
-    flag_numeros, numeros_listados = validador_cpf(cpf) # FLAG + SEPARARAÇÃO E CONVERSÃO DOS NÚMEROS
+    cpf_informado_user = input('Digite o CPF sem pontuação: ')
+    cpf_para_validar = cpf_informado_user[:9]
+    flag_numeros, numeros_listados = validador_cpf(cpf_para_validar) # FLAG + SEPARARAÇÃO E CONVERSÃO DOS NÚMEROS
     if not flag_numeros:
         continue
 
-    validador =algoritimo_do_1_digito(numeros_listados)
+    validador1, decimo_num = algoritimo_do_1_digito(numeros_listados)
 
-    print(f'Primeiro dígito do cpf é {validador}.' if validador <= 9 else f'CPF inválido, não bate com o algorismo.')
+    validador2, decimo_primeiro_num = algoritimo_do_2_digito(decimo_num, numeros_listados)
 
-    segundo_digito = algoritimo_do_2_digito(validador, numeros_listados)
-
-    print(f'O segundo digito do CPF é: {segundo_digito}')
+    cpf =  f'{cpf_para_validar}{decimo_num}{decimo_primeiro_num}'
+    if validador1 and validador2:
+        print(f'CPF válido: {cpf}')
+    else:
+        print('CPF Inválido!')
