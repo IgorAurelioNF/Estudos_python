@@ -24,6 +24,33 @@ contrário disso:
 
 O primeiro dígito do CPF é 7
 """
+
+"""
+Calculo do segundo dígito do CPF
+CPF: 746.824.890-70
+Colete a soma dos 9 primeiros dígitos do CPF,
+MAIS O PRIMEIRO DIGITO,
+multiplicando cada um dos valores por uma
+contagem regressiva começando de 11
+
+Ex.:  746.824.890-70 (7468248907)
+   11 10  9  8  7  6  5  4  3  2
+*  7   4  6  8  2  4  8  9  0  7 <-- PRIMEIRO DIGITO
+   77 40 54 64 14 24 40 36  0 14
+
+Somar todos os resultados:
+77+40+54+64+14+24+40+36+0+14 = 363
+Multiplicar o resultado anterior por 10
+363 * 10 = 3630
+Obter o resto da divisão da conta anterior por 11
+3630 % 11 = 0
+Se o resultado anterior for maior que 9:
+    resultado é 0
+contrário disso:
+    resultado é o valor da conta
+
+O segundo dígito do CPF é 0
+"""
 import os #§
 def limpar_tela():
     return os.system('cls')
@@ -46,23 +73,32 @@ def validador_cpf(cpf):
             return False, None
     return True, numeros_str
 
-def algoritimo_cpf(lista_números_cpf):# Todo ALGORITMO ATÉ A ANTES A VALIDAÇÃO
-    decrescente = 10
-    lista_multiplicados = []
+def algoritimo_do_1_digito(lista_números_cpf):# Todo ALGORITMO ATÉ A ANTES A VALIDAÇÃO
+    decrescente, soma_numeros = 10, 0
     for numeros in lista_números_cpf: #§ MULTIPLICANDO CADA NÚMERO
         multiplicacao = numeros * decrescente
-        lista_multiplicados.append(multiplicacao)
+        soma_numeros += multiplicacao #§ SOMA DE CADA NÚMERO MULTIPLICADO
         decrescente -= 1
-
-    soma_numeros = 0
-    for numeros in lista_multiplicados: #§ SOMA DE TODOS OS 9 DIGITOS
-        soma_numeros += numeros
 
     multiplicado_por_10 = soma_numeros * 10 #§ MULTIPLICACAO DA SOMA
 
     comparacao_para_validar = multiplicado_por_10 % 11 #§ PEGANDOO RESTO DA DIVISÃO DA MULTIPLICACAO POR 11
     return comparacao_para_validar
 
+
+def algoritimo_do_2_digito(primeiro_digito, numeros_cpf):
+    numeros_cpf.append(primeiro_digito)
+
+    decrescente, soma_numeros = 11, 0
+    for numeros in numeros_cpf:
+        multiplicacao = numeros * decrescente
+        soma_numeros += multiplicacao
+        decrescente -= 1
+
+    multiplica_por_10 = soma_numeros * 10
+
+    resto_11 = multiplica_por_10 % 11
+    return resto_11 if resto_11 <= 9 else 0
 
 
 
@@ -73,21 +109,16 @@ def algoritimo_cpf(lista_números_cpf):# Todo ALGORITMO ATÉ A ANTES A VALIDAÇ�
 
 
 while True: 
-    cpf_user = input('Digite os 9 primeiros digitos do seu CPF, sem pontuação: ')
-
-    flag_numeros, numeros_listados = validador_cpf(cpf_user) # FLAG + SEPARARAÇÃO E CONVERSÃO DOS NÚMEROS
+    cpf_user = input('Digite o CPF sem pontuação: ')
+    cpf = cpf_user[:9]
+    flag_numeros, numeros_listados = validador_cpf(cpf) # FLAG + SEPARARAÇÃO E CONVERSÃO DOS NÚMEROS
     if not flag_numeros:
         continue
 
-    validador =algoritimo_cpf(numeros_listados)
+    validador =algoritimo_do_1_digito(numeros_listados)
 
-    print(f'Primeiro digito do cpf é {validador}.' if validador <= 9 else f'CPF inválido, não bate com o algorismo.')
+    print(f'Primeiro dígito do cpf é {validador}.' if validador <= 9 else f'CPF inválido, não bate com o algorismo.')
 
-    fechar_programa = input('Deseja fechar o programa? [s]im ou [n]ao? ').strip().startswith('s')
-    if fechar_programa:
-        print('Obrigado por usar o programa!')
-        break
-    else:
-        limpar_tela()
-        continue
+    segundo_digito = algoritimo_do_2_digito(validador, numeros_listados)
 
+    print(f'O segundo digito do CPF é: {segundo_digito}')
